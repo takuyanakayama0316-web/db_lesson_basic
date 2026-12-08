@@ -1,231 +1,106 @@
-mysql> DESC departments;
-+---------------+--------------+------+-----+-------------------+-----------------------------------------------+
-| Field         | Type         | Null | Key | Default           | Extra                                         |
-+---------------+--------------+------+-----+-------------------+-----------------------------------------------+
-| department_id | int unsigned | NO   | PRI | NULL              | auto_increment                                |
-| name          | varchar(20)  | NO   |     | NULL              |                                               |
-| created_at    | timestamp    | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED                             |
-| updated_at    | timestamp    | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
-+---------------+--------------+------+-----+-------------------+-----------------------------------------------+
-4 rows in set (0.06 sec)
+-- Q1
+CREATE TABLE departments (
+    department_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (department_id)
+);
 
+-- Q2
+ALTER TABLE people
+ADD COLUMN department_id INT UNSIGNED AFTER email;
 
-mysql> DESC people;
-+---------------+------------------+------+-----+-------------------+-----------------------------------------------+
-| Field         | Type             | Null | Key | Default           | Extra                                         |
-+---------------+------------------+------+-----+-------------------+-----------------------------------------------+
-| person_id     | int unsigned     | NO   | PRI | NULL              | auto_increment                                |
-| name          | varchar(20)      | NO   |     | NULL              |                                               |
-| email         | varchar(255)     | YES  | UNI | NULL              |                                               |
-| department_id | int unsigned     | YES  |     | NULL              |                                               |
-| age           | tinyint unsigned | YES  |     | NULL              |                                               |
-| gender        | tinyint          | YES  |     | NULL              |                                               |
-| created_at    | timestamp        | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED                             |
-| updated_at    | timestamp        | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
-+---------------+------------------+------+-----+-------------------+-----------------------------------------------+
-8 rows in set (0.01 sec)
-
-
-
+-- Q3
 INSERT INTO departments (name)
-    -> VALUES
-    -> ('営業'),
-    -> ('開発'),
-    -> ('経理'),
-    -> ('人事'),
-    -> ('情報システム');
+VALUES
+    ('営業'),
+    ('開発'),
+    ('経理'),
+    ('人事'),
+    ('情報システム');
 
+INSERT INTO people (name, email, department_id, age, gender)
+VALUES
+    ('田中太郎', 'tanaka@example.com', 1, 25, 1),
+    ('佐藤花子', 'sato@example.com', 1, 28, 2),
+    ('鈴木一郎', 'suzuki@example.com', 1, 30, 1),
+    ('高橋健太', 'takahashi@example.com', 2, 24, 1),
+    ('伊藤美咲', 'ito@example.com', 2, 27, 2),
+    ('渡辺翔', 'watanabe@example.com', 2, 32, 1),
+    ('山本葵', 'yamamoto@example.com', 2, 26, 2),
+    ('中村大輔', 'nakamura@example.com', 3, 35, 1),
+    ('小林優子', 'kobayashi@example.com', 4, 29, 2),
+    ('加藤直樹', 'kato@example.com', 5, 31, 1);
 
-SELECT * FROM departments;
-+---------------+--------------------+---------------------+---------------------+
-| department_id | name               | created_at          | updated_at          |
-+---------------+--------------------+---------------------+---------------------+
-|             1 | 営業               | 2025-03-21 15:30:55 | 2025-03-21 15:30:55 |
-|             2 | 開発               | 2025-03-21 15:30:55 | 2025-03-21 15:30:55 |
-|             3 | 経理               | 2025-03-21 15:30:55 | 2025-03-21 15:30:55 |
-|             4 | 人事               | 2025-03-21 15:30:55 | 2025-03-21 15:30:55 |
-|             5 | 情報システム       | 2025-03-21 15:30:55 | 2025-03-21 15:30:55 |
-+---------------+--------------------+---------------------+---------------------+
+INSERT INTO reports (person_id, content)
+VALUES
+    (1, '今日はデータベースの学習をした'),
+    (2, 'クライアント対応のための資料を作成しました'),
+    (3, '今後のプロジェクト計画をチームで話し合いました'),
+    (4, 'マーケティング施策の分析結果を共有しました'),
+    (6, '開発中の新機能のテストを実施しました'),
+    (6, '財務報告書の作成とレビューを行いました'),
+    (7, '社内研修の準備を進めました'),
+    (8, '新しいシステム導入について提案をまとめました'),
+    (9, '社内ネットワークのメンテナンスを行いました'),
+    (10, '人事評価制度の見直しについて議論しました');
 
-mysql> SELECT * FROM people;
-+-----------+--------------+-----------------------+---------------+------+--------+---------------------+---------------------+
-| person_id | name         | email                 | department_id | age  | gender | created_at          | updated_at          |
-+-----------+--------------+-----------------------+---------------+------+--------+---------------------+---------------------+
-|         1 | 田中太郎     | tanaka@example.com    |             1 |   25 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         2 | 佐藤花子     | sato@example.com      |             1 |   28 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         3 | 鈴木一郎     | suzuki@example.com    |             1 |   30 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         4 | 高橋健太     | takahashi@example.com |             2 |   24 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         5 | 伊藤美咲     | ito@example.com       |             2 |   27 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         6 | 渡辺翔       | watanabe@example.com  |             2 |   32 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         7 | 山本葵       | yamamoto@example.com  |             2 |   26 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         8 | 中村大輔     | nakamura@example.com  |             3 |   35 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         9 | 小林優子     | kobayashi@example.com |             4 |   29 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|        10 | 加藤直樹     | kato@example.com      |             5 |   31 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-+-----------+--------------+-----------------------+---------------+------+--------+---------------------+---------------------+
-10 rows in set (0.00 sec)
+-- Q4
+UPDATE people
+SET department_id = 1
+WHERE department_id IS NULL;
 
+-- Q5
+SELECT name, age
+FROM people
+WHERE gender = 1
+ORDER BY age DESC;
 
-mysql> SELECT * FROM reports;
-+-----------+-----------+-----------------------------------------------------------------------+---------------------+---------------------+
-| report_id | person_id | content                                                               | created_at          | updated_at          |
-+-----------+-----------+-----------------------------------------------------------------------+---------------------+---------------------+
-|         1 |         1 | 今日はデータベースの学習をした                                        | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         2 |         2 | クライアント対応のための資料を作成しました                            | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         3 |         3 | 今後のプロジェクト計画をチームで話し合いました                        | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         4 |         4 | マーケティング施策の分析結果を共有しました                            | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         5 |         6 | 開発中の新機能のテストを実施しました                                  | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         6 |         6 | 財務報告書の作成とレビューを行いました                                | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         7 |         7 | 社内研修の準備を進めました                                            | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         8 |         8 | 新しいシステム導入について提案をまとめました                          | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|         9 |         9 | 社内ネットワークのメンテナンスを行いました                            | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-|        10 |        10 | 人事評価制度の見直しについて議論しました                              | 2026-11-24 19:47:37 | 2026-11-26 13:48:16 |
-+-----------+-----------+-----------------------------------------------------------------------+---------------------+---------------------+
-10 rows in set (0.02 sec)
+-- Q6
+-- peopleテーブルから、department_idカラムの値が1であるレコードを取得し、
+-- name、email、ageカラムのみを表示する。
+-- 並び順はcreated_atカラムの昇順である。
+SELECT
+  `name`, `email`, `age`
+FROM
+  `people`
+WHERE
+  `department_id` = 1
+ORDER BY
+  `created_at`;
 
+-- Q7
+SELECT name
+FROM people
+WHERE (gender = 2 AND age BETWEEN 20 AND 29)
+   OR (gender = 1 AND age BETWEEN 40 AND 49);
 
+-- Q8
+SELECT *
+FROM people
+WHERE department_id = 1
+ORDER BY age ASC;
 
-mysql> SELECT * FROM people;
-+-----------+--------------+-----------------------+---------------+------+--------+---------------------+---------------------+
-| person_id | name         | email                 | department_id | age  | gender | created_at          | updated_at          |
-+-----------+--------------+-----------------------+---------------+------+--------+---------------------+---------------------+
-|         1 | 田中太郎     | tanaka@example.com    |             1 |   25 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         2 | 佐藤花子     | sato@example.com      |             1 |   28 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         3 | 鈴木一郎     | suzuki@example.com    |             1 |   30 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         4 | 高橋健太     | takahashi@example.com |             2 |   24 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         5 | 伊藤美咲     | ito@example.com       |             2 |   27 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         6 | 渡辺翔       | watanabe@example.com  |             2 |   32 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         7 | 山本葵       | yamamoto@example.com  |             2 |   26 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         8 | 中村大輔     | nakamura@example.com  |             3 |   35 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         9 | 小林優子     | kobayashi@example.com |             4 |   29 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|        10 | 加藤直樹     | kato@example.com      |             5 |   31 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-+-----------+--------------+-----------------------+---------------+------+--------+---------------------+---------------------+
-10 rows in set (0.00 sec)
+-- Q9
+SELECT AVG(age) AS average_age
+FROM people
+WHERE department_id = 2 AND gender = 2;
 
-mysql> UPDATE people
-    -> SET department_id = 1
-    -> WHERE department_id IS NULL;
-Query OK, 0 rows affected (0.05 sec)
-Rows matched: 0  Changed: 0  Warnings: 0
+-- Q10
+SELECT
+    people.name,
+    departments.name,
+    reports.content
+FROM people
+INNER JOIN reports
+    ON people.person_id = reports.person_id
+INNER JOIN departments
+    ON people.department_id = departments.department_id;
 
-
-
-
-
-mysql> SELECT name, age
-    -> FROM people
-    -> WHERE gender = 1
-    -> ORDER BY age DESC;
-+--------------+------+
-| name         | age  |
-+--------------+------+
-| 中村大輔     |   35 |
-| 渡辺翔       |   32 |
-| 加藤直樹     |   31 |
-| 鈴木一郎     |   30 |
-| 田中太郎     |   25 |
-| 高橋健太     |   24 |
-+--------------+------+
-6 rows in set (0.05 sec)
-
-
-
-
-mysql> SELECT name, email, age
-    -> FROM people
-    -> WHERE department_id = 1
-    -> ORDER BY created_at;
-+--------------+--------------------+------+
-| name         | email              | age  |
-+--------------+--------------------+------+
-| 田中太郎     | tanaka@example.com |   25 |
-| 佐藤花子     | sato@example.com   |   28 |
-| 鈴木一郎     | suzuki@example.com |   30 |
-+--------------+--------------------+------+
-3 rows in set (0.05 sec)
-
-説明として、people テーブル から department_id が 1 のレコード を取得し、name、email、age のカラムのみを表示。
-created_at カラムの昇順 に並べる。
-
-
-mysql> SELECT name
-    -> FROM people
-    -> WHERE (gender = 2 AND age BETWEEN 20 AND 29)
-    ->    OR (gender = 1 AND age BETWEEN 40 AND 49);
-+--------------+
-| name         |
-+--------------+
-| 佐藤花子     |
-| 伊藤美咲     |
-| 山本葵       |
-| 小林優子     |
-+--------------+
-4 rows in set (0.07 sec)
-
-
-
-mysql> SELECT *
-    -> FROM people
-    -> WHERE department_id = 1
-    -> ORDER BY age ASC;
-+-----------+--------------+--------------------+---------------+------+--------+---------------------+---------------------+
-| person_id | name         | email              | department_id | age  | gender | created_at          | updated_at          |
-+-----------+--------------+--------------------+---------------+------+--------+---------------------+---------------------+
-|         1 | 田中太郎     | tanaka@example.com |             1 |   25 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         2 | 佐藤花子     | sato@example.com   |             1 |   28 |      2 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-|         3 | 鈴木一郎     | suzuki@example.com |             1 |   30 |      1 | 2026-11-24 01:35:16 | 2026-11-29 17:08:04 |
-+-----------+--------------+--------------------+---------------+------+--------+---------------------+---------------------+
-3 rows in set (0.02 sec)
-
-
-
-mysql> SELECT AVG(age) AS average_age
-    -> FROM people
-    -> WHERE department_id = 2 AND gender = 2;
-+-------------+
-| average_age |
-+-------------+
-|     26.5000 |
-+-------------+
-1 row in set (0.05 sec)
-
-
-
-mysql> SELECT
-    ->people.name,
-    ->departments.name,
-    ->reports.content
-    -> FROM people
-    -> INNER JOIN reports
-    ->ON people.person_id = reports.person_id
-    -> INNER JOIN departments
-    ->ON people.department_id = departments.department_id;
-+--------------+--------------------+-----------------------------------------------------------------------+
-| name         | name               | content                                                               |
-+--------------+--------------------+-----------------------------------------------------------------------+
-| 田中太郎     | 営業               | 今日はデータベースの学習をした                                        |
-| 佐藤花子     | 営業               | クライアント対応のための資料を作成しました                            |
-| 鈴木一郎     | 営業               | 今後のプロジェクト計画をチームで話し合いました                        |
-| 高橋健太     | 開発               | マーケティング施策の分析結果を共有しました                            |
-| 渡辺翔       | 開発               | 開発中の新機能のテストを実施しました                                  |
-| 渡辺翔       | 開発               | 財務報告書の作成とレビューを行いました                                |
-| 山本葵       | 開発               | 社内研修の準備を進めました                                            |
-| 中村大輔     | 経理               | 新しいシステム導入について提案をまとめました                          |
-| 小林優子     | 人事               | 社内ネットワークのメンテナンスを行いました                            |
-| 加藤直樹     | 情報システム       | 人事評価制度の見直しについて議論しました                              |
-+--------------+--------------------+-----------------------------------------------------------------------+
-10 rows in set (0.05 sec)
-
-
-
-mysql> SELECT p.name
-    -> FROM people p
-    -> LEFT OUTER JOIN reports AS r
-    -> ON p.person_id = r.person_id
-    -> WHERE r.content IS NULL;
-+--------------+
-| name         |
-+--------------+
-| 伊藤美咲     |
-+--------------+
-1 row in set (0.04 sec)
-
+-- Q11
+SELECT p.name
+FROM people p
+LEFT OUTER JOIN reports r
+    USING (person_id)
+WHERE r.content IS NULL;
